@@ -1,0 +1,23 @@
+# deployment.yaml
+# Runs two replicas of the phishing detector API.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phishing-detector-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: phishing-detector
+  template:
+    metadata:
+      labels:
+        app: phishing-detector
+    spec:
+      containers:
+        - name: phishing-api-container
+          image: phishing-detector:federated-v1
+          imagePullPolicy: Never   # Use the locally built image in Minikube
+          ports:
+            - containerPort: 8000  # App’s internal listening port

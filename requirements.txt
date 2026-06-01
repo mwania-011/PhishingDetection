@@ -1,0 +1,9 @@
+torch
+transformers
+fastapi
+uvicorn[standard]
+python-dotenv
+sentencepiece
+scikit-learn
+datasets
+captum
